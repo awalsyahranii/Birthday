@@ -1,0 +1,718 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #3f3f3f;
+    min-height: 100vh;
+    overflow-y: auto;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* container utama */
+.card {
+    position: relative;
+    width: 90%;
+    max-width: 1200px;
+    height: 550px;
+    overflow: hidden;
+    margin: 0 auto 120px; /* ⬅️ JARAK KE BAWAH */
+    margin-top: 50px;
+}
+
+
+/* foto */
+.card img {
+    width: 750px;
+    height: 520px;
+    object-fit: cover;
+    filter: grayscale(45%);
+    border-radius: 20px;
+    margin-top: 30px;
+    margin-left: 30px;
+}
+
+/* teks menumpuk di atas foto */
+.text {
+    position: absolute;
+    top: 50%;
+    right: 2%;
+    transform: translateY(-50%);
+    color: #f5f5f5;
+    text-align: right;
+}
+
+/* font tipis & elegan */
+.happy {
+    font-family: "Bilbo Swash Caps", cursive;
+    font-weight: 400;
+    font-size: 270px;
+    line-height: 0.85;
+    margin-top: 50px;
+}
+
+.birthday {
+   font-family: "Bilbo Swash Caps", cursive;
+    font-weight: 400;
+    font-size: 120px;
+    margin-top: -10px;
+}
+
+/* teks kecil bawah */
+.text p {
+    margin-top: 20px;
+    font-size: 25px;
+    padding-right: 15px;
+     font-family: "Averia Gruesa Libre", system-ui;
+}
+
+/* ================= TANGGAL ================= */
+/* ================= KALENDER ================= */
+.wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.left {
+  width: 50%;
+  padding: 80px 70px;
+}
+
+.left h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 72px;
+  text-align: center;
+  letter-spacing: 6px;
+  color: white;
+  
+}
+
+.calendar-line {
+  width: 490px;
+  height: 5px;
+  background: white;
+  margin: 15px 0 50px;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  row-gap: 40px;
+  opacity: .8;
+  color: white;
+}
+
+.calendar-date {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 40px;
+  text-align: center;
+  color: white;
+}
+
+.love {
+  color: hsl(332, 94%, 63%);
+}
+
+/* ================= FOTO KANAN ================= */
+.right {
+  width: 50%;
+  position: relative;
+}
+
+.right img {
+  width: 560px;
+  height: 500px;
+  object-fit: cover;
+  filter: grayscale(0%);
+  margin-top: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.right::after {
+  content: "";
+  position: absolute;
+  top: 80px;
+  left: 270px;
+  width: 290px;
+  height: 500px;
+  border-right: 13px solid #fff;
+  border-bottom: 19px solid #fff;
+}
+
+.right p {
+  width: 560px;
+  margin-top: -60px;
+  font-family: "Shalimar", cursive;
+  font-size: 90px;
+  position: relative;
+  z-index: 3;
+  color: white;
+}
+
+/* ================= BIRTHDAY ================= */
+.head {
+  display: flex;
+  min-height: 100vh;
+  padding: 60px;
+  gap: 70px;
+  align-items: center;
+}
+
+.polaroid {
+  background: #f3f3ef;
+  padding: 18px 18px 45px;
+  width: 464px;
+  height: 543px;
+  border-radius: 10px;
+}
+
+.polaroid img {
+  width: 432px;
+  height: 479px;
+  filter: grayscale(40%);
+}
+
+.polaroid-date {
+  display: block;
+  text-align: center;
+  margin-bottom: 35px;
+  color: #615e5e;
+  font-family: "Shalimar", cursive;
+  font-size: 30px;
+}
+
+.text-section h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 64px;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.text-section p {
+  /* max-width: 520px; */
+  line-height: 1.4;
+  color: #e6e6e6;
+  font-family: "Merienda", cursive;
+  font-size: 19px;
+
+
+}
+
+.birthday-line {
+  width: 280px;
+  height: 2px;
+  background: white;
+  margin-top: 40px;
+}
+
+/* ================= MY WISH SECTION ================= */
+
+.wish-container {
+      display: flex;
+      min-height: 100vh;
+      padding: 80px 60px;
+      gap: 60px;
+    }
+
+    /* KIRI (layout saja) */
+    .wish-left {
+      width: 50%; /* gampang diatur */
+    }
+
+    /* WRAPPER FOTO (anchor posisi) */
+    .photo-wrapper {
+      position: relative;
+      width: 100%;
+      height: 600px; /* bebas diubah */
+    }
+
+    /* STYLE FOTO */
+    .photo-card {
+      position: absolute;
+      background: #ffffff;
+      padding: 12px;
+      width: 420px; /* ukuran foto */
+      box-shadow: 0 10px 25px rgb(255, 255, 255);
+    }
+
+    .photo-card img {
+      width: 100%;
+      display: block;
+    }
+
+    /* POSISI FOTO (TETAP) */
+    .photo-pos-1 {
+      top: 0;
+      left: 0;
+      filter: grayscale(18%);
+    }
+
+    .photo-pos-2 {
+      top: 340px;
+      left: 160px;
+      filter: grayscale(29%);
+    }
+
+    /* KANAN (layout + teks) */
+    .wish-right {
+      width: 55%; /* gampang diatur */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .wish-right h1 {
+       font-family: "Playfair Display", serif;
+      font-size: 90px;
+      font-weight: normal;
+      margin-bottom: 40px;
+      color: white;
+    }
+
+    .wish-right p {
+      font-size: 18px;
+      font-family: "Merienda", cursive;
+      line-height: 2;
+      max-width: 520px;
+      color: #ddd;
+      margin-left: 60px;
+      margin-bottom: 90px;
+    }
+
+    /* ================= LAYOUT ================= */
+
+.memories-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ================= FOTO GRID ================= */
+
+.photo-grid {
+  width: 65%;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 180px;
+  gap: 18px;
+}
+
+.photo {
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 10px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(60%);
+  border-radius: 10px;
+}
+
+/* VARIASI UKURAN (SESUI FOTO) */
+.photo.tall {
+  grid-row: span 2;
+}
+
+.photo.wide {
+  grid-column: span 2;
+}
+
+/* ================= TEKS KANAN ================= */
+
+.memories-text {
+  width: 32%;
+  height: 600px;
+  padding: 80px 60px;
+  margin-top: 20px;
+  border-radius: 10px;
+  filter: grayscale(60%);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  /* BACKGROUND GAMBAR */
+  background-image: url("foto/WhatsApp Image 2026-01-20 at 23.07.13.jpeg");
+  background-size: cover;        /* gambar penuh */
+  background-position: left;   /* posisi  */
+  background-repeat: no-repeat;  /* tidak diulang */
+}
+
+.memories-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.memories-text .line {
+  width: 280px;
+  height: 3px;
+  background: #fcfbfb;
+  margin-bottom: 65px;
+}
+
+.memories-text p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: white;
+   font-family: "Averia Gruesa Libre", system-ui;
+}
+
+/* ================= WRAPPER ================= */
+.memory-section {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  padding: 80px;
+}
+
+/* ================= FOTO KIRI ================= */
+.photo-stairs {
+  width: 45%;
+  position: relative;
+  min-height: 650px;
+}
+
+/* ================= FOTO UMUM ================= */
+.stairs-img {
+  width: 350px;
+  height: 200px;
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgb(255, 255, 255);
+  border-radius: 10px;
+}
+
+/* GAMBAR */
+.stairs-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(60%);
+  border-radius: 10px;
+}
+
+/* ================= POSISI FOTO (TANGGA) ================= */
+.img-one {
+  top: 0;
+  left: 0;
+}
+
+.img-two {
+  top: 180px;
+  left: 90px;
+}
+
+.img-three {
+  top: 360px;
+  left: 180px;
+}
+
+/* ================= FOKUS FOTO (BADAN) ================= */
+/* Foto 1 → agak ke atas */
+.img-one img {
+  object-position: center 50%;
+}
+
+/* Foto 2 → pas badan */
+.img-two img {
+  object-position: center 15%;
+}
+
+/* Foto 3 → badan ke bawah */
+.img-three img {
+  object-position: center 75%;
+}
+
+/* ================= TEKS KANAN ================= */
+.letter-area {
+  width: 55%;
+  padding-left: 140px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 180px;
+}
+
+.handwrite-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 110px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.letter-text {
+ font-family: "Averia Gruesa Libre", system-ui;
+  font-size: 16px;
+  line-height: 2;
+  max-width: 520px;
+ 
+}
+
+/* ================= WRAPPER ================= */
+.birthday-section {
+  position: relative;
+  /* width: 100%;
+  height: 100vh; */
+  overflow: hidden;
+}
+
+/* ================= FOTO ================= */
+.bg-photo {
+  width: 999px;
+  height: 580px;
+  object-fit: cover;
+  filter: grayscale(60%);
+  margin-left: 118px;
+  margin-top: 18px;
+  border-radius: 10px;
+  margin-bottom: 80px;
+}
+
+/* ================= TEKS HANDWRITE ================= */
+.birthday-text {
+  position: absolute;
+  top: 90px;
+  right: 8px;
+  color: #ffffff;
+  text-align: right;
+}
+
+.birthday-text .happy {
+  font-size: 210px;
+  display: block;
+  margin-right: 170px;
+  font-family: "Bilbo Swash Caps", cursive;
+}
+
+.birthday-text .birth {
+  font-size: 90px;
+  margin-right: 20px;
+  font-family: "Bilbo Swash Caps", cursive;
+}
+
+/* ================= TEKS BAWAH ================= */
+.bottom-text {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.8);
+  font-family: "Averia Gruesa Libre", system-ui;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+
+/* ============ RESPONSIVE HP ============== */
+
+@media (max-width: 768px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* CARD SECTION */
+  .card {
+    height: auto;
+    text-align: center;
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  .text {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .happy {
+    font-size: 80px;
+  }
+
+  .birthday {
+    font-size: 50px;
+  }
+
+  .text p {
+    font-size: 16px;
+  }
+
+  /* WRAPPER FLEX JADI COLUMN */
+  .wrapper,
+  .head,
+  .wish-container,
+  .memories-container,
+  .memory-section {
+    flex-direction: column;
+    padding: 40px 20px;
+  }
+
+  .left,
+  .right,
+  .wish-left,
+  .wish-right,
+  .photo-grid,
+  .memories-text,
+  .photo-stairs,
+  .letter-area {
+    width: 100%;
+    padding: 0;
+  }
+
+  /* FOTO KANAN */
+  .right img {
+    width: 100%;
+    height: auto;
+  }
+
+  .right::after {
+    display: none;
+  }
+
+  .right p {
+    width: 100%;
+    font-size: 50px;
+    text-align: center;
+  }
+
+  /* POLAROID */
+  .polaroid {
+    width: 100%;
+    height: auto;
+  }
+
+  .polaroid img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* WISH SECTION */
+  .photo-wrapper {
+    height: auto;
+    position: relative;
+  }
+
+  .photo-card {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .photo-pos-1,
+  .photo-pos-2 {
+    position: relative;
+    top: auto;
+    left: auto;
+  }
+
+  .wish-right h1 {
+    font-size: 50px;
+    text-align: center;
+  }
+
+  .wish-right p {
+    margin-left: 0;
+    font-size: 16px;
+  }
+
+  /* PHOTO GRID */
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 140px;
+  }
+
+  .memories-text {
+    width: 100%;
+    height: auto;
+    padding: 40px 20px;
+    margin-top: 40px;
+  }
+
+  .memories-text h1 {
+    font-size: 32px;
+  }
+
+  /* STAIRS PHOTO */
+  .photo-stairs {
+    min-height: auto;
+  }
+
+  .stairs-img {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    margin-bottom: 20px;
+  }
+
+  .img-one,
+  .img-two,
+  .img-three {
+    top: auto;
+    left: auto;
+  }
+
+  .letter-area {
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+
+  .handwrite-title {
+    font-size: 60px;
+    text-align: center;
+  }
+
+  /* BIRTHDAY SECTION */
+  .bg-photo {
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  .birthday-text {
+    position: relative;
+    top: auto;
+    right: auto;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .birthday-text .happy {
+    font-size: 80px;
+    margin-right: 0;
+  }
+
+  .birthday-text .birth {
+    font-size: 40px;
+    margin-right: 0;
+  }
+
+  .bottom-text {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    text-align: center;
+    margin-top: 20px;
+  }
+}
